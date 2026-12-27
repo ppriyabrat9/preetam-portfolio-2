@@ -15,6 +15,8 @@
 
   /* ---------- Gripply: the words stand between me and the room ---------- */
   const cutout = (cv, src) => { const g = cv.getContext("webgl", { premultipliedAlpha: true, alpha: true, antialias: false }); if (!g) return null; const v = document.createElement("video"); v.muted = v.loop = v.playsInline = true; v.setAttribute("playsinline", ""); v.preload = "auto"; v.src = src;
+    /* Safari only decodes a video that is in the page, and at the size it has there */
+    if (/Apple/.test(navigator.vendor)) { v.className = "gs-src"; v.setAttribute("aria-hidden", "true"); v.tabIndex = -1; cv.parentNode.prepend(v); }
     const sh = (t, s) => { const o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); return o; }, pr = g.createProgram();
     g.attachShader(pr, sh(g.VERTEX_SHADER, "attribute vec2 a;varying vec2 u;void main(){u=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}"));
     g.attachShader(pr, sh(g.FRAGMENT_SHADER, "precision mediump float;varying vec2 u;uniform sampler2D t;void main(){float x=clamp(u.x,.002,.998)*.5;float a=clamp((texture2D(t,vec2(x+.5,u.y)).r-.02)/.96,0.,1.);gl_FragColor=vec4(texture2D(t,vec2(x,u.y)).rgb*a,a);}"));
@@ -22,7 +24,7 @@
     g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), g.STATIC_DRAW); const l = g.getAttribLocation(pr, "a"); g.enableVertexAttribArray(l); g.vertexAttribPointer(l, 2, g.FLOAT, false, 0, 0);
     g.bindTexture(g.TEXTURE_2D, g.createTexture()); for (const [k, q] of [[g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR]]) g.texParameteri(g.TEXTURE_2D, k, q);
     cv.width = 584; cv.height = 1112; let last = -1;
-    const o = { v, ok: false, draw() { if (v.readyState < 2 || v.currentTime === last) return; last = v.currentTime; g.viewport(0, 0, 584, 1112); g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, v); g.drawArrays(g.TRIANGLE_STRIP, 0, 4); if (!o.ok) { o.ok = true; cv.parentNode.classList.add("live"); } } }; return o; };
+    const o = { v, ok: false, draw() { if (v.readyState < 2 || v.currentTime === last) return; last = v.currentTime; g.viewport(0, 0, 584, 1112); g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, v); g.drawArrays(g.TRIANGLE_STRIP, 0, 4); if (!o.ok) { const px = new Uint8Array(4); g.readPixels(292, 556, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); /* keep the photo until a frame is really there */ if (px[3] > 128) { o.ok = true; cv.parentNode.classList.add("live"); } } } }; return o; };
   { const sec = $("#gripply"), op = $("#grOpen"), slats = $$("#grFlood i"), side = $("#grSide"), bg = $("img", side), ch = $$("#grCh article"), n = ch.length, A = .34, Z = .985, nav = $("#grNav"), back = $(".gs-back"), fore = $(".gs-fore"), T = $$("#grTitle b"); let cur = -1, me = null, on = false;
     nav.innerHTML = ["Products", "Packaging", "Store", "Ads", "Pop-up"].map(t => `<button type="button">${t}</button>`).join(""); const bs = $$("button", nav); bs.forEach((b, i) => b.addEventListener("click", () => jump(stepY(sec, A + (Z - A) * (i + .5) / n))));
     if (!reduce) new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { me = cutout($("#grMe"), PAGE.tier.i === 2 && !PAGE.tier.small ? "site/vid/gripply-me-l.mp4" : "site/vid/gripply-me-m.mp4"); o.disconnect(); PAGE.redraw(); } }, { rootMargin: "130% 0px" }).observe(sec);
