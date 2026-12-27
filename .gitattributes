@@ -1,2 +1,2 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# keep every file exactly as it was tested
+* -text

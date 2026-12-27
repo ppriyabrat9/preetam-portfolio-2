@@ -1,0 +1,47 @@
+# made by build.mjs
+dist/
+node_modules/
+.netlify/
+
+# files the site does not use, kept on this computer only:
+# originals of pictures that the site shows as .webp
+assets/work/*.jpg
+assets/covers/*.jpg
+assets/logos/*.png
+assets/tools/*.png
+# left over from earlier versions
+assets/fonts/*
+!assets/fonts/Archivo-latin.woff2
+!assets/fonts/Imbue-latin-ext.woff2
+!assets/fonts/Imbue-latin.woff2
+!assets/fonts/InstrumentSans-latin-ext.woff2
+!assets/fonts/InstrumentSans-latin.woff2
+assets/img/aic.webp
+assets/img/hero.webp
+assets/img/hive.webp
+assets/img/manipal.webp
+assets/img/school.webp
+assets/logos/aig.webp
+assets/logos/bsc.webp
+assets/logos/cheq.svg
+assets/logos/emami.webp
+assets/logos/goat.webp
+assets/logos/pocketfm.webp
+assets/logos/priyabrat.webp
+assets/logos/shakti.webp
+assets/work/bsc.webp
+assets/work/cheq.webp
+assets/work/emami.webp
+assets/work/pocketfm.webp
+site/boards.js
+site/img/gripply.webp
+site/img/portrait.webp
+site/logo/gripply.svg
+site/map/
+site/vid/gripply-me.mp4
+
+.claude/*
+!.claude/serve.mjs
+.taste-skill/
+.DS_Store
+Thumbs.db
